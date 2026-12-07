@@ -1,9 +1,45 @@
 {
-  "updatedAt": "2026-11-30T20:03:09Z",
+  "updatedAt": "2026-12-07T20:38:01Z",
   "source": "PubMed / NCBI",
   "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/",
   "method": "Weekly PubMed search for recent peer-reviewed autism research aligned with JourHelp's support, accommodation, sensory, masking, burnout, communication, diagnosis, and quality-of-life goals.",
   "studies": [
+    {
+      "pmid": "43117024",
+      "title": "The association between university attendance and mental health trajectories in young adults with low and high autistic traits: Evidence from the ALSPAC population cohort.",
+      "journal": "Psychological medicine",
+      "authors": "Osborn TG, Saunders R, Mandy W et al.",
+      "published": "2026-12-01",
+      "preview": "Attending university may be associated with increases in reported mental health symptoms among young adults. The role autistic traits (ATs) play in this association remains unclear - despite those with high ATs facing heightened risk of co-occurring mental health problems.",
+      "tags": [
+        "mental health"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43117024/"
+    },
+    {
+      "pmid": "43079681",
+      "title": "Subjective Experience of Aberrant Salience in Autism Spectrum Disorder.",
+      "journal": "Early intervention in psychiatry",
+      "authors": "Pelle M, Fiori Nastro F, Clemente A et al.",
+      "published": "2026-12-01",
+      "preview": "Autism spectrum disorder (ASD) and schizophrenia spectrum disorders share substantial phenotypic, cognitive, and neurobiological features. The role of aberrant salience (AS), a core construct of the psychosis continuum, remains poorly understood in ASD.",
+      "tags": [
+        "sensory needs"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43079681/"
+    },
+    {
+      "pmid": "43063818",
+      "title": "Employment patterns and correlates among young adults registered with autism or intellectual disability in South Korea.",
+      "journal": "Research in developmental disabilities",
+      "authors": "Oh M, Ko M, Chung Y et al.",
+      "published": "2026-12-01",
+      "preview": "Employment among young adults with developmental disabilities reflects individual and contextual factors. We described employment patterns and examined educational, caregiver-reported functional, and family correlates among young adults with registered developmental disabilities in South Korea.",
+      "tags": [
+        "work and study"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43063818/"
+    },
     {
       "pmid": "43102979",
       "title": "Cocreated Immersive Virtual Reality for Nutrition Education in Autistic Children and Adolescents: Development and Usability Study.",
@@ -68,42 +104,6 @@
         "sensory needs"
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/43008191/"
-    },
-    {
-      "pmid": "43027382",
-      "title": "Is Oxidative Stress a Shared Mechanism Linking Autism Regression, Late Diagnosis, and Sex-Disparate Diagnostic Timing?",
-      "journal": "Cells",
-      "authors": "Ayoub G",
-      "published": "2026-11-06",
-      "preview": "Autism spectrum disorder (ASD) research has largely treated early regression, late decline after a period of stability, gradual increases in symptom severity, late diagnosis, and the sex difference in diagnostic timing as separate topics. These phenomena differ in definition, evidence, and plausible mechanism, and d...",
-      "tags": [
-        "late diagnosis"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43027382/"
-    },
-    {
-      "pmid": "43038268",
-      "title": "Mental Health Treatment Gaps in Autistic Boys and Girls Across Childhood and Adolescence: Implications for Psychiatric-Mental Health Nursing.",
-      "journal": "Journal of child and adolescent psychiatric nursing : official publication of the Association of Child and Adolescent Psychiatric Nurses, Inc",
-      "authors": "Nguyen AA, Jamal MM, Nguyen DL",
-      "published": "2026-11-01",
-      "preview": "Many autistic children have co-occurring psychiatric conditions, yet some do not receive mental-health services their caregivers say they need. We examined unmet care by age and sex, with a closer examination of adolescent girls.",
-      "tags": [
-        "mental health"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43038268/"
-    },
-    {
-      "pmid": "43001823",
-      "title": "Optimizing Inpatient Care for Children With Autism Spectrum Disorder: A Multidisciplinary and Sensory-Informed Approach.",
-      "journal": "Pediatric annals",
-      "authors": "Drewry M, Gross E, Jakubowski E et al.",
-      "published": "2026-11-01",
-      "preview": "Pediatric hospitalists continue to optimize inpatient care for children with autism spectrum disorder (ASD), their families, and caregivers. The unfamiliar and overstimulating hospital environment frequently heightens distress, contributing to challenging behaviors and resistance to medical care.",
-      "tags": [
-        "sensory needs"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43001823/"
     }
   ]
 }
