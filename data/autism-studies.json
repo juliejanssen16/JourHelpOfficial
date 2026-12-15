@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-07T20:38:01Z",
+  "updatedAt": "2026-12-15T03:22:08Z",
   "source": "PubMed / NCBI",
   "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/",
   "method": "Weekly PubMed search for recent peer-reviewed autism research aligned with JourHelp's support, accommodation, sensory, masking, burnout, communication, diagnosis, and quality-of-life goals.",
   "studies": [
+    {
+      "pmid": "43056689",
+      "title": "Prosodic Timing and Pitch in Autistic Adults During a Structured Narrative Task.",
+      "journal": "Journal of speech, language, and hearing research : JSLHR",
+      "authors": "O'Brien AM, Cardinaux AL, Quan L et al.",
+      "published": "2026-12-10",
+      "preview": "Although atypical speech is common in autism, spontaneous prosody (pitch, duration, and loudness of speech) remains understudied, especially in autistic adults. Here, autistic and nonautistic adults' global prosody was investigated via quantifying (a) acoustic speech features during a picture description task and (b...",
+      "tags": [
+        "autistic adults"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43056689/"
+    },
     {
       "pmid": "43117024",
       "title": "The association between university attendance and mental health trajectories in young adults with low and high autistic traits: Evidence from the ALSPAC population cohort.",
@@ -68,6 +80,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43079449/"
     },
     {
+      "pmid": "43158291",
+      "title": "Engagement and outcomes of autistic people in early intervention services for psychosis care: A systematic review.",
+      "journal": "European psychiatry : the journal of the Association of European Psychiatrists",
+      "authors": "Ward JH, Lim A, Jukes A et al.",
+      "published": "2026-11-19",
+      "preview": "Evidence suggests that autistic people are more likely than non-autistic people to develop psychosis and are at greater risk of poorer outcomes. However, there have been no attempts to synthesise the literature systematically regarding the engagement of, or outcomes for, autistic people with psychosis who are treate...",
+      "tags": [
+        "autism research"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43158291/"
+    },
+    {
       "pmid": "43033320",
       "title": "Nicotinic Cholinergic Signaling in Autism Spectrum Disorder: A Secondary Analysis of Receptor Abnormalities and Pharmacological Responses.",
       "journal": "Neurochemical research",
@@ -78,32 +102,6 @@
         "identity"
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/43033320/"
-    },
-    {
-      "pmid": "43026406",
-      "title": "\"A Healthy Zebra Not a Sick Horse\": A Cultural Case Study of an Autistic Individual in the USA.",
-      "journal": "Culture, medicine and psychiatry",
-      "authors": "Kaur S, Cascio MA",
-      "published": "2026-11-13",
-      "preview": "Social communication is a key domain at the intersection of culture, medicine, and psychiatry, particularly when communication is medicalized in diagnoses like \"autism spectrum disorder\" (ASD). Clinicians and scholars debate dominant medical model discourses of autism as well as grassroots neurodiversity perspectives.",
-      "tags": [
-        "autistic adults",
-        "neurodiversity",
-        "sensory needs"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43026406/"
-    },
-    {
-      "pmid": "43008191",
-      "title": "Mobile Apps Addressing Feeding of Children With Autism: Systematic Search and Content and Quality Analysis.",
-      "journal": "JMIR mHealth and uHealth",
-      "authors": "Mukarage F, Cofie Kuzagbe C, Nandi Adams S et al.",
-      "published": "2026-11-10",
-      "preview": "Approximately 1 in 100 children worldwide are diagnosed with autism spectrum disorder (ASD), and 46% to 89% of those diagnosed experience significant feeding difficulties. Mobile health (mHealth) apps are a potential tool for scalable support.",
-      "tags": [
-        "sensory needs"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43008191/"
     }
   ]
 }
