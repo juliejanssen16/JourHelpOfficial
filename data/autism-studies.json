@@ -1,20 +1,44 @@
 {
-  "updatedAt": "2026-12-15T03:22:08Z",
+  "updatedAt": "2026-12-21T16:44:05Z",
   "source": "PubMed / NCBI",
   "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/",
   "method": "Weekly PubMed search for recent peer-reviewed autism research aligned with JourHelp's support, accommodation, sensory, masking, burnout, communication, diagnosis, and quality-of-life goals.",
   "studies": [
     {
-      "pmid": "43056689",
-      "title": "Prosodic Timing and Pitch in Autistic Adults During a Structured Narrative Task.",
-      "journal": "Journal of speech, language, and hearing research : JSLHR",
-      "authors": "O'Brien AM, Cardinaux AL, Quan L et al.",
-      "published": "2026-12-10",
-      "preview": "Although atypical speech is common in autism, spontaneous prosody (pitch, duration, and loudness of speech) remains understudied, especially in autistic adults. Here, autistic and nonautistic adults' global prosody was investigated via quantifying (a) acoustic speech features during a picture description task and (b...",
+      "pmid": "43198091",
+      "title": "Hypersexuality and autism: a scoping review of the literature.",
+      "journal": "Sexual health",
+      "authors": "Machenaud C, Grall-Bronnec M, Belembert J et al.",
+      "published": "2026-12-17",
+      "preview": "Recent studies underscore the diversity of sexual experiences among autistic individuals. A high frequency of sexual behaviours may serve different functions, including pleasure, sensory regulation, emotional regulation, exploration or communication of needs, and should not in itself be interpreted as evidence of pa...",
       "tags": [
-        "autistic adults"
+        "sensory needs"
       ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43056689/"
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198091/"
+    },
+    {
+      "pmid": "43187202",
+      "title": "Rethinking outcomes in clinical research involving autistic children.",
+      "journal": "BMJ open",
+      "authors": "Jakobsen RH, Juul S, Pellicano E et al.",
+      "published": "2026-12-14",
+      "preview": "Reported autism prevalence has increased substantially over recent decades, particularly in Western countries. Autism research has traditionally evaluated interventions using clinician-, caregiver- or teacher-rated measures of autism-related symptoms and behaviours.",
+      "tags": [
+        "accommodations"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43187202/"
+    },
+    {
+      "pmid": "43186181",
+      "title": "Cross-Modal Emotional Discordance, Autistic Traits, and Depressive Symptoms in Adolescents and Young Adults: Observational Study of Telehealth Narratives.",
+      "journal": "JMIR formative research",
+      "authors": "Umehara H, Matsumoto K, Nakayama T et al.",
+      "published": "2026-12-14",
+      "preview": "Multimodal affective computing integrates facial, acoustic, and linguistic signals into digital mental health assessment. Most frameworks treat cross-modal mismatch as noise to be minimized through fusion, assuming convergence toward a shared affective state.",
+      "tags": [
+        "mental health"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43186181/"
     },
     {
       "pmid": "43117024",
@@ -39,18 +63,6 @@
         "sensory needs"
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/43079681/"
-    },
-    {
-      "pmid": "43063818",
-      "title": "Employment patterns and correlates among young adults registered with autism or intellectual disability in South Korea.",
-      "journal": "Research in developmental disabilities",
-      "authors": "Oh M, Ko M, Chung Y et al.",
-      "published": "2026-12-01",
-      "preview": "Employment among young adults with developmental disabilities reflects individual and contextual factors. We described employment patterns and examined educational, caregiver-reported functional, and family correlates among young adults with registered developmental disabilities in South Korea.",
-      "tags": [
-        "work and study"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43063818/"
     },
     {
       "pmid": "43102979",
@@ -90,18 +102,6 @@
         "autism research"
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/43158291/"
-    },
-    {
-      "pmid": "43033320",
-      "title": "Nicotinic Cholinergic Signaling in Autism Spectrum Disorder: A Secondary Analysis of Receptor Abnormalities and Pharmacological Responses.",
-      "journal": "Neurochemical research",
-      "authors": "Bjørklund G, Gurgas L, Hangan T",
-      "published": "2026-11-14",
-      "preview": "Nicotinic acetylcholine receptor (nAChR) abnormalities and pharmacological responses have been reported in autism spectrum disorder (ASD), but their relationships across human and experimental studies remain unclear. This descriptive secondary analysis used a focused nonsystematic search to select 21 original report...",
-      "tags": [
-        "identity"
-      ],
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43033320/"
     }
   ]
 }
