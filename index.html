@@ -1084,6 +1084,9 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
 </style>
 <meta name="theme-color" content="#fcfafb">
 <link rel="stylesheet" href="jourhelp-studio.css?v=1">
+<link rel="stylesheet" href="jh-home.css?v=1">
+<link rel="stylesheet" href="jh-dashboard.css?v=1">
+<link rel="stylesheet" href="jh-hub.css?v=1">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgressBar"></div></div>
@@ -1095,22 +1098,28 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
   <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
-  <a class="brand" href="https://jourhelp.nl/">
+  <a class="brand" href="./" onclick="showPage('home',null);return false">
     <img class="brand-logo" src="Assets/JourHelpLogo.png" alt="JourHelp Psychology & Support">
   </a>
-  <div class="nav-divider"></div>
+  <nav class="jh-hub-nav" aria-label="Main sections">
+    <button type="button" data-jh-primary="home" onclick="showPage('home',null)" data-en="Home" data-nl="Home">Home</button>
+    <button type="button" data-jh-primary="library" onclick="openLibrary('all')" data-en="Library" data-nl="Bibliotheek">Library</button>
+    <button type="button" data-jh-primary="toolbox" onclick="showPage('toolbox',null)" data-en="My Toolbox" data-nl="Mijn Toolbox">My Toolbox</button>
+  </nav>
   <div class="topic-tabs">
     <button class="topic-tab" onclick="setTopic('ocd',this)" data-en="OCD" data-nl="OCS">OCD</button>
     <button class="topic-tab active" onclick="setTopic('autism',this)" data-en="Autism" data-nl="Autisme">Autism</button>
     <button class="topic-tab" onclick="setTopic('did',this)" data-en="DID" data-nl="DIS">DID</button>
   </div>
-  <a class="disclaimer-nav" href="#disclaimer" onclick="showPage('disclaimer',null)" data-en="Disclaimer" data-nl="Disclaimer">Disclaimer</a>
-  <a class="disclaimer-nav calm-nav" href="#toolbox" onclick="showPage('toolbox',null)" data-en="Toolbox" data-nl="Toolbox">Toolbox</a>
-  <a class="disclaimer-nav calm-nav" href="#calm-plan" onclick="showPage('calm-plan',null)" data-en="Calm Plan" data-nl="Rustplan">Calm Plan</a>
-  <a class="disclaimer-nav calm-nav" href="#glossary" onclick="showPage('glossary',null)" data-en="Glossary" data-nl="Woordenboek">Glossary</a>
   <div class="nav-spacer"></div>
+  <details class="jh-more-nav" id="jh-more-nav"><summary><span data-en="More" data-nl="Meer">More</span><span aria-hidden="true">▾</span></summary>
+  <div class="jh-more-panel">
+  <a class="disclaimer-nav" href="#disclaimer" onclick="showPage('disclaimer',null);return false" data-en="Disclaimer" data-nl="Disclaimer">Disclaimer</a>
+  <a class="disclaimer-nav calm-nav" href="#calm-plan" onclick="showPage('calm-plan',null);return false" data-en="Calm Plan" data-nl="Rustplan">Calm Plan</a>
+  <a class="disclaimer-nav calm-nav" href="#glossary" onclick="showPage('glossary',null);return false" data-en="Glossary" data-nl="Woordenboek">Glossary</a>
   <a class="discord-nav" href="https://discord.gg/Hsb8mR8waq" target="_blank" rel="noopener" data-en="Join Discord" data-nl="Word lid van Discord">Join Discord</a>
   <a class="coffee-nav" href="https://buymeacoffee.com/juliejanssen" target="_blank" rel="noopener" data-en="Buy me a coffee" data-nl="Steun JourHelp">Buy me a coffee</a>
+  </div></details>
   <button class="stim-toggle" id="lowStimToggle" onclick="toggleLowStim()" type="button" data-en="Low stimulation" data-nl="Prikkelarm">Low stimulation</button>
   <div class="lang-toggle">
     <button class="lang-btn active" onclick="setLang('en')">EN</button>
@@ -1126,6 +1135,7 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
     </button>
     <button class="share-page-btn" id="sharePageBtn" onclick="shareCurrentPage()" type="button" data-en="Share page" data-nl="Deel pagina">Share page</button>
     <button class="share-page-btn save-page-btn" id="savePageBtn" onclick="toggleSaveCurrent()" type="button" data-en="Save page" data-nl="Pagina opslaan"><span class="save-icon" aria-hidden="true">☆</span><span class="save-text">Save page</span></button>
+    <button class="jh-now-btn" type="button" onclick="openOverwhelmMode()"><span aria-hidden="true">♡</span><span data-en="Support now" data-nl="Nu steun">Support now</span></button>
     <div class="global-search-wrap">
       <input class="global-search" id="globalSearchInput" type="search" placeholder="Search JourHelp..." data-placeholder-en="Search JourHelp..." data-placeholder-nl="Zoek in JourHelp..." oninput="renderGlobalSearch()" onfocus="renderGlobalSearch()" onkeydown="handleGlobalSearchKey(event)" autocomplete="off" aria-label="Search JourHelp">
       <div class="global-search-results" id="globalSearchResults"></div>
@@ -1146,6 +1156,149 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
   </aside>
 
   <main class="main" id="main-content">
+<div class="page" id="page-home">
+  <section class="jh-home-hero" aria-labelledby="jh-home-title">
+    <div class="jh-home-intro">
+      <span class="jh-home-kicker"><span class="jh-home-dot" aria-hidden="true"></span><span data-en="A softer place to begin" data-nl="Een zachte plek om te beginnen">A softer place to begin</span></span>
+      <h1 id="jh-home-title" data-en="Understanding starts here." data-nl="Begrip begint hier.">Understanding starts here.</h1>
+      <p class="jh-home-lead" data-en="A calm, welcoming space to learn about mental health and neurodivergence, find practical tools, and feel a little less alone. Take everything at your own pace." data-nl="Een rustige, uitnodigende plek om te leren over mentale gezondheid en neurodivergentie, praktische hulpmiddelen te vinden en je wat minder alleen te voelen. Neem alles in je eigen tempo door.">A calm, welcoming space to learn about mental health and neurodivergence, find practical tools, and feel a little less alone. Take everything at your own pace.</p>
+      <div class="jh-home-actions">
+        <button type="button" class="jh-home-button primary" onclick="showPage('library',null)"><span data-en="Explore the library" data-nl="Ontdek de bibliotheek">Explore the library</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="jh-home-button outline" onclick="openOverwhelmMode()"><span aria-hidden="true">♡</span><span data-en="I need support right now" data-nl="Ik heb nu steun nodig">I need support right now</span></button>
+      </div>
+      <p class="jh-home-note" data-en="For learning and everyday support. Not a diagnostic tool or emergency service." data-nl="Voor kennis en dagelijkse ondersteuning. Geen diagnostisch hulpmiddel of crisisdienst.">For learning and everyday support. Not a diagnostic tool or emergency service.</p>
+    </div>
+    <div class="jh-home-illustration" aria-hidden="true">
+      <svg viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <path d="M75 277V155C75 68 143 23 231 23S389 68 389 155v122" fill="#F4DFEB" stroke="#E4C4D5" stroke-width="1.5"/>
+        <path d="M97 277V160c0-71 56-115 134-115s136 44 136 115v117" fill="#F9EFF4" stroke="#EBD4E0" stroke-width="1.5"/>
+        <circle cx="231" cy="112" r="33" fill="#FCF8FA" stroke="#DDB4CB"/>
+        <path d="M231 127c-6-4-17-12-17-21 0-5 4-9 10-9 4 0 6 2 7 5 2-3 4-5 8-5 6 0 10 4 10 9 0 9-12 17-18 21Z" fill="#DC9CBC" stroke="#B36B95" stroke-width="1.5"/>
+        <path d="M26 277h427" stroke="#D1A5BD" stroke-width="2" stroke-linecap="round"/>
+        <path d="M113 275l-9-33h47l-9 33H113Z" fill="#D9A6BE" stroke="#AC6B8C" stroke-width="1.5"/>
+        <path d="M127 242c0-27-4-51-17-69m18 69c5-22 11-43 27-54m-27 53c0-13 3-38 2-59" stroke="#7C9986" stroke-width="2" stroke-linecap="round"/>
+        <path d="M110 174c-18 1-30-10-30-25 16 0 28 9 30 25Zm19 29c-14-6-19-20-13-34 12 6 19 18 13 34Zm9 17c0-16 13-27 29-24-2 14-14 24-29 24Zm-15 17c-15-1-24-8-27-20 14-2 27 7 27 20Z" fill="#C5D5C7" stroke="#7C9986" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M185 263h162v14H185z" fill="#B97D9B" rx="2"/>
+        <path d="M192 253h148v10H192z" fill="#E9D1DD"/>
+        <path d="M171 244h146v9H171z" fill="#D4B2D3"/>
+        <path d="M179 227h140v17H179z" fill="#F8EBF0" stroke="#B987A1" stroke-width="1.4"/>
+        <path d="M171 221h153v8H171z" fill="#D9A0BD"/>
+        <path d="M164 213c31-13 54-13 81-1 27-12 50-12 81 1l-14-44c-25-9-47-6-67 3-20-9-42-12-67-3l-14 44Z" fill="#FFFDFD" stroke="#B97D9B" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M245 172v40m-60-30c18-4 36-2 49 4m-51 6c18-3 37 0 51 5m23-11c15-6 33-8 49-4m-49 14c14-5 32-7 51-4" stroke="#DFC1D1" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M357 221h37v38c0 10-7 16-18 16s-19-6-19-16v-38Z" fill="#F8E8F0" stroke="#B77B9C" stroke-width="1.5"/>
+        <path d="M394 230h6c13 0 13 24 0 24h-6" stroke="#B77B9C" stroke-width="2"/>
+        <path d="M368 210c-9-11 9-12 0-22m13 22c-9-11 9-12 0-22" stroke="#CA9CB5" stroke-width="1.5" stroke-linecap="round"/>
+        <g stroke="#C78FAC" stroke-width="1.5" stroke-linecap="round"><path d="M155 103v14m-7-7h14m166 9v14m-7-7h14m-14-80v10m-5-5h10M51 210v10m-5-5h10"/></g>
+        <circle cx="143" cy="141" r="2" fill="#CA9CB5"/><circle cx="338" cy="84" r="2" fill="#CA9CB5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="jh-home-section" aria-labelledby="jh-home-topics">
+    <div class="jh-home-section-head">
+      <div><p class="jh-home-eyebrow" data-en="Understand yourself & others" data-nl="Begrijp jezelf en anderen">Understand yourself &amp; others</p>
+      <h2 id="jh-home-topics" data-en="Explore at your pace" data-nl="Ontdek in je eigen tempo">Explore at your pace</h2></div>
+      <p data-en="Start with a topic that feels useful today. You can always come back to the others." data-nl="Begin met een onderwerp dat vandaag bij je past. Je kunt altijd terugkomen voor de andere onderwerpen.">Start with a topic that feels useful today. You can always come back to the others.</p>
+    </div>
+    <div class="jh-home-topics">
+      <article class="jh-home-topic topic-ocd">
+        <div class="jh-home-topic-art" aria-hidden="true"><svg viewBox="0 0 180 104" fill="none" focusable="false"><circle cx="90" cy="52" r="40" fill="#F2DDEB"/><path d="M65 70a30 30 0 1 1 51-28m0 0V30m0 12h-12M115 34a30 30 0 1 1-51 28m0 0v12m0-12h12" stroke="#A9668B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m83 53 5 5 10-12" stroke="#A9668B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 27v12m-6-6h12M43 69v10m-5-5h10" stroke="#C394AF" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="jh-home-topic-body"><span class="jh-home-chip" data-en="Mental health" data-nl="Mentale gezondheid">Mental health</span><h3>OCD</h3><p data-en="Learn about obsessive thoughts, compulsions, doubt, and common experiences with obsessive-compulsive disorder." data-nl="Leer over obsessieve gedachten, dwanghandelingen, twijfel en veelvoorkomende ervaringen bij de obsessieve-compulsieve stoornis.">Learn about obsessive thoughts, compulsions, doubt, and common experiences with obsessive-compulsive disorder.</p><button class="jh-home-link" type="button" onclick="openLibrary('ocd')"><span data-en="Explore OCD" data-nl="Ontdek OCD">Explore OCD</span><span aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="jh-home-topic topic-autism">
+        <div class="jh-home-topic-art" aria-hidden="true"><svg viewBox="0 0 180 104" fill="none" focusable="false"><circle cx="90" cy="52" r="40" fill="#E4E2F0"/><path d="M90 52c-9-12-17-18-27-18a18 18 0 0 0 0 36c10 0 18-6 27-18Zm0 0c9 12 17 18 27 18a18 18 0 0 0 0-36c-10 0-18 6-27 18Z" stroke="#8F7EA9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M137 28v12m-6-6h12M42 70v10m-5-5h10" stroke="#B0A3C4" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="jh-home-topic-body"><span class="jh-home-chip" data-en="Neurodivergence" data-nl="Neurodivergentie">Neurodivergence</span><h3 data-en="Autism" data-nl="Autisme">Autism</h3><p data-en="Explore sensory differences, routines, communication, masking and different ways of experiencing the world." data-nl="Ontdek sensorische verschillen, routines, communicatie, maskeren en verschillende manieren om de wereld te ervaren.">Explore sensory differences, routines, communication, masking and different ways of experiencing the world.</p><button class="jh-home-link" type="button" onclick="openLibrary('autism')"><span data-en="Explore Autism" data-nl="Ontdek Autisme">Explore Autism</span><span aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="jh-home-topic topic-did">
+        <div class="jh-home-topic-art" aria-hidden="true"><svg viewBox="0 0 180 104" fill="none" focusable="false"><circle cx="90" cy="52" r="40" fill="#E6ECE4"/><g stroke="#78927E" stroke-width="1.8" stroke-linejoin="round"><rect x="64" y="33" width="31" height="43" rx="8" fill="#F7FAF6"/><rect x="83" y="27" width="31" height="43" rx="8" fill="#D7E4D6"/><path d="M98 54c-5-4-10-8-10-13 0-3 3-5 5-5 3 0 4 1 5 3 1-2 3-3 5-3 3 0 5 2 5 5 0 5-5 9-10 13Z" stroke-width="1.3"/><path d="M72 65h11" stroke-linecap="round"/></g><path d="M137 29v12m-6-6h12M43 69v10m-5-5h10" stroke="#A1B6A1" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="jh-home-topic-body"><span class="jh-home-chip" data-en="Mental health" data-nl="Mentale gezondheid">Mental health</span><h3 data-en="DID" data-nl="DIS">DID</h3><p data-en="Learn about dissociation, dissociative identity disorder, lived experiences and supportive ways to respond." data-nl="Leer over dissociatie, de dissociatieve identiteitsstoornis, ervaringen uit het dagelijks leven en manieren om steun te bieden.">Learn about dissociation, dissociative identity disorder, lived experiences and supportive ways to respond.</p><button class="jh-home-link" type="button" onclick="openLibrary('did')"><span data-en="Explore DID" data-nl="Ontdek DIS">Explore DID</span><span aria-hidden="true">→</span></button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="jh-home-section" aria-labelledby="jh-home-resources">
+    <div class="jh-home-section-head">
+      <div><p class="jh-home-eyebrow" data-en="A good place to start" data-nl="Een goed startpunt">A good place to start</p><h2 id="jh-home-resources" data-en="Featured resources" data-nl="Uitgelichte hulpmiddelen">Featured resources</h2></div>
+      <button class="jh-home-link" type="button" onclick="showPage('library',null)"><span data-en="See all resources" data-nl="Bekijk alle hulpmiddelen">See all resources</span><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="jh-home-resources">
+      <button class="jh-home-resource" type="button" onclick="showPage('glossary',null)"><span class="jh-home-resource-icon" aria-hidden="true">Aa</span><span><strong data-en="Glossary" data-nl="Begrippenlijst">Glossary</strong><small data-en="Understand unfamiliar terms in everyday language." data-nl="Begrijp onbekende termen in gewone taal.">Understand unfamiliar terms in everyday language.</small></span><span class="jh-home-resource-arrow" aria-hidden="true">→</span></button>
+      <button class="jh-home-resource" type="button" onclick="openLibrary('autism');scrollSec('aut-sec-studies')"><span class="jh-home-resource-icon" aria-hidden="true">◎</span><span><strong data-en="Autism research" data-nl="Autismeonderzoek">Autism research</strong><small data-en="Find studies and evidence-based information." data-nl="Vind studies en wetenschappelijk onderbouwde informatie.">Find studies and evidence-based information.</small></span><span class="jh-home-resource-arrow" aria-hidden="true">→</span></button>
+      <button class="jh-home-resource" type="button" onclick="showPage('supporter-view',null)"><span class="jh-home-resource-icon" aria-hidden="true">♡</span><span><strong data-en="For supporters" data-nl="Voor naasten">For supporters</strong><small data-en="Learn ways to understand and support someone close to you." data-nl="Leer hoe je een dierbare beter kunt begrijpen en ondersteunen.">Learn ways to understand and support someone close to you.</small></span><span class="jh-home-resource-arrow" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <section class="jh-home-wellbeing" aria-labelledby="jh-home-toolkit">
+    <div><p class="jh-home-eyebrow" data-en="Something for yourself" data-nl="Iets voor jezelf">Something for yourself</p><h2 id="jh-home-toolkit" data-en="Your personal toolkit" data-nl="Jouw persoonlijke toolkit">Your personal toolkit</h2><p data-en="Small, practical tools for everyday life. Explore what suits you, without pressure." data-nl="Kleine, praktische hulpmiddelen voor het dagelijks leven. Ontdek wat bij je past, zonder druk.">Small, practical tools for everyday life. Explore what suits you, without pressure.</p></div>
+    <div class="jh-home-actions"><button class="jh-home-button primary" type="button" onclick="showPage('toolbox',null)"><span data-en="Open my toolkit" data-nl="Open mijn toolkit">Open my toolkit</span><span aria-hidden="true">→</span></button><button class="jh-home-button outline" type="button" onclick="showPage('calm-plan',null)"><span data-en="My calm plan" data-nl="Mijn rustplan">My calm plan</span></button></div>
+  </section>
+  <aside class="jh-home-support" aria-labelledby="jh-home-support-title"><div class="jh-home-support-mark" aria-hidden="true">♡</div><div><h2 id="jh-home-support-title" data-en="Need a moment of calm?" data-nl="Een moment van rust nodig?">Need a moment of calm?</h2><p data-en="Try the simpler, low-stimulation view for a quiet moment. JourHelp is not a crisis service. If you are in immediate danger, call your local emergency services." data-nl="Probeer de eenvoudige, prikkelarme weergave voor een rustig moment. JourHelp is geen crisisdienst. Bel bij direct gevaar het lokale alarmnummer.">Try the simpler, low-stimulation view for a quiet moment. JourHelp is not a crisis service. If you are in immediate danger, call your local emergency services.</p></div><button type="button" class="jh-home-button outline" onclick="openOverwhelmMode()"><span data-en="Open calm support" data-nl="Open rustige ondersteuning">Open calm support</span><span aria-hidden="true">→</span></button></aside>
+</div>
+
+<div class="page" id="page-library">
+  <header class="jh-library-hero">
+    <div>
+      <span class="jh-kicker" data-en="THE KNOWLEDGE LIBRARY" data-nl="DE KENNISBIBLIOTHEEK">THE KNOWLEDGE LIBRARY</span>
+      <h1 data-en="Understanding, one chapter at a time." data-nl="Begrijpen, hoofdstuk voor hoofdstuk.">Understanding, one chapter at a time.</h1>
+      <p data-en="Explore the existing JourHelp guides in smaller, focused chapters. Choose the subject or life situation you want to understand, and read at your own pace." data-nl="Ontdek de bestaande JourHelp-gidsen in kleinere, overzichtelijke hoofdstukken. Kies het onderwerp of de situatie die je wilt begrijpen en lees in je eigen tempo.">Explore the existing JourHelp guides in smaller, focused chapters. Choose the subject or life situation you want to understand, and read at your own pace.</p>
+    </div>
+    <div class="jh-library-visual" aria-hidden="true">
+      <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg" fill="none">
+       <rect x="21" y="12" width="258" height="186" rx="26" fill="#F3E4ED"/>
+       <ellipse cx="153" cy="175" rx="102" ry="12" fill="#E5CBD9"/>
+       <path d="M75 67Q113 55 150 77Q190 55 225 68V159Q189 144 150 169Q112 148 75 159Z" fill="#fff" stroke="#BC8CA8" stroke-width="2.3" stroke-linejoin="round"/>
+       <path d="M150 77V169M90 88Q120 81 137 95M90 103Q121 97 137 110M90 119Q119 113 137 125M163 94Q192 82 210 88M163 110Q190 96 210 102M163 125Q187 112 210 118" stroke="#D3A9BE" stroke-width="2" stroke-linecap="round"/>
+       <path d="M194 62V105L204 97L214 105V64" fill="#D486AE" stroke="#A03569" stroke-width="1.5" stroke-linejoin="round"/>
+       <path d="M36 58c0-7 9-10 14-4 5-6 14-3 14 4 0 8-14 17-14 17S36 66 36 58Z" fill="#DB83A9"/>
+       <path d="M232 30h25m-12-12v24" stroke="#B77B9C" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M245 100c-6-12-15-22-29-28M245 100c6-11 13-16 21-18" stroke="#BA9AAB" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+  <section class="jh-library-resources" aria-label="Library resources">
+    <button class="jh-resource-tile" type="button" onclick="showPage('glossary',null)"><span class="jh-resource-symbol" aria-hidden="true">Aa</span><strong data-en="Searchable glossary" data-nl="Zoekbaar woordenboek">Searchable glossary</strong><small data-en="Understand unfamiliar words." data-nl="Begrijp onbekende woorden.">Understand unfamiliar words.</small></button>
+    <button class="jh-resource-tile" type="button" onclick="openChapter('autism-home','aut-sec-studies')"><span class="jh-resource-symbol" aria-hidden="true">▤</span><strong data-en="Recent research" data-nl="Recent onderzoek">Recent research</strong><small data-en="Browse the existing PubMed reading list." data-nl="Bekijk de bestaande PubMed-leeslijst.">Browse the existing PubMed reading list.</small></button>
+    <button class="jh-resource-tile" type="button" onclick="openChapter('ocd-home','ocd-sec-what')"><span class="jh-resource-symbol" aria-hidden="true">◌</span><strong data-en="Visual explainers" data-nl="Visuele uitleg">Visual explainers</strong><small data-en="Start with the visual OCD cycle diagram." data-nl="Begin met het visuele OCS-cyclusdiagram.">Start with the visual OCD cycle diagram.</small></button>
+    <button class="jh-resource-tile" type="button" onclick="showPage('toolbox',null)"><span class="jh-resource-symbol" aria-hidden="true">☆</span><strong data-en="Saved reading" data-nl="Opgeslagen lectuur">Saved reading</strong><small data-en="Return to your bookmarks and tools." data-nl="Ga terug naar je bladwijzers en tools.">Return to your bookmarks and tools.</small></button>
+  </section>
+  <section class="jh-library-browser" aria-labelledby="jh-library-browse-title">
+    <div class="jh-library-heading">
+      <div><span class="jh-kicker" data-en="EXPLORE THE GUIDES" data-nl="ONTDEK DE GIDSEN">EXPLORE THE GUIDES</span><h2 id="jh-library-browse-title" data-en="Find your chapter" data-nl="Vind jouw hoofdstuk">Find your chapter</h2></div>
+      <span id="jh-library-count" class="jh-library-count" role="status" aria-live="polite"></span>
+    </div>
+    <div class="jh-library-controls">
+      <div class="jh-topic-filters" role="group" aria-label="Choose a guide">
+        <button type="button" data-jh-lib-topic="all" aria-pressed="true" data-en="All topics" data-nl="Alle onderwerpen">All topics</button>
+        <button type="button" data-jh-lib-topic="ocd" aria-pressed="false" data-en="OCD" data-nl="OCS">OCD</button>
+        <button type="button" data-jh-lib-topic="autism" aria-pressed="false" data-en="Autism" data-nl="Autisme">Autism</button>
+        <button type="button" data-jh-lib-topic="did" aria-pressed="false" data-en="DID" data-nl="DIS">DID</button>
+      </div>
+      <div class="jh-library-fields">
+        <label><span data-en="Search the library" data-nl="Zoek in de bibliotheek">Search the library</span><input id="jh-library-search" type="search" data-placeholder-en="Try sensory, routine, grounding…" data-placeholder-nl="Bijv. prikkels, routine, grounding…" placeholder="Try sensory, routine, grounding…" autocomplete="off"></label>
+        <label><span data-en="Category" data-nl="Categorie">Category</span><select id="jh-library-category">
+          <option value="all" data-en="All categories" data-nl="Alle categorieën">All categories</option>
+          <option value="understand" data-en="Understanding" data-nl="Begrijpen">Understanding</option>
+          <option value="daily" data-en="Daily life & experiences" data-nl="Dagelijks leven & ervaringen">Daily life &amp; experiences</option>
+          <option value="support" data-en="Support & tools" data-nl="Steun & hulpmiddelen">Support &amp; tools</option>
+          <option value="research" data-en="Research & resources" data-nl="Onderzoek & bronnen">Research &amp; resources</option>
+        </select></label>
+      </div>
+    </div>
+    <div id="jh-library-results" class="jh-library-results"></div>
+  </section>
+  <section class="jh-library-full" aria-labelledby="jh-library-full-title">
+    <h2 id="jh-library-full-title" data-en="Prefer the full guide?" data-nl="Liever de volledige gids?">Prefer the full guide?</h2>
+    <p data-en="The complete, original guides are still available. You can switch between long-form reading and individual chapters whenever you like." data-nl="De complete, oorspronkelijke gidsen zijn nog beschikbaar. Wissel op elk moment tussen de volledige gids en losse hoofdstukken.">The complete, original guides are still available. You can switch between long-form reading and individual chapters whenever you like.</p>
+    <div class="jh-library-actions">
+     <button class="btn-ghost" type="button" onclick="showPage('ocd-home',null)" data-en="Full OCD guide" data-nl="Volledige OCS-gids">Full OCD guide</button>
+     <button class="btn-ghost" type="button" onclick="showPage('autism-home',null)" data-en="Full autism guide" data-nl="Volledige autismegids">Full autism guide</button>
+     <button class="btn-ghost" type="button" onclick="showPage('did-home',null)" data-en="Full DID guide" data-nl="Volledige DIS-gids">Full DID guide</button>
+    </div>
+  </section>
+  <p class="jh-library-caution" data-en="For information and reflection, not diagnosis or treatment. Bookmarks use the existing optional local-saving settings; reading progress within a chapter updates as you scroll." data-nl="Voor informatie en reflectie, niet voor diagnose of behandeling. Bladwijzers gebruiken de bestaande optionele lokale opslag; de leesvoortgang in een hoofdstuk loopt mee terwijl je scrolt.">For information and reflection, not diagnosis or treatment. Bookmarks use the existing optional local-saving settings; reading progress within a chapter updates as you scroll.</p>
+</div>
+
+
 
     <!-- OCD HOME -->
     <div class="page" id="page-ocd-home">
@@ -1281,12 +1434,13 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
 
     <!-- OCD TYPE DETAIL -->
     <div class="page" id="page-ocd-type">
+      <button class="jh-type-library btn-ghost" type="button" onclick="openLibrary('ocd')" data-en="OCD library" data-nl="OCS-bibliotheek">OCD library</button>
       <div class="back-btn" onclick="showPage('ocd-home',null)">← <span data-en="Back to OCD" data-nl="Terug naar OCS">Back to OCD</span></div>
       <div id="ocd-type-detail"></div>
     </div>
 
     <!-- AUTISM HOME -->
-    <div class="page active" id="page-autism-home">
+    <div class="page" id="page-autism-home">
       <div class="hero">
         <div class="hero-eyebrow"><span class="hero-tag" data-en="Awareness Guide" data-nl="Bewustzijnsgids">Awareness Guide</span></div>
         <h1><span class="grad" data-en="Autism" data-nl="Autisme">Autism</span> <span data-en="Explained" data-nl="Uitgelegd">Explained</span></h1>
@@ -1814,38 +1968,68 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
       </div>
     </div>
 
-    <!-- TOOLBOX -->
-    <div class="page" id="page-toolbox">
-      <div class="hero" style="margin-bottom:1rem">
-        <div class="hero-eyebrow"><span class="hero-tag" data-en="Private Support Kit" data-nl="Prive steunkit">Private Support Kit</span></div>
-        <h1><span class="grad" data-en="My Toolbox" data-nl="Mijn Toolbox">My Toolbox</span></h1>
-        <p data-en="Your saved JourHelp pages and private support tools in one place. Local saving is optional and stays on this device." data-nl="Je opgeslagen JourHelp-pagina's en prive steuntools op een plek. Lokaal opslaan is optioneel en blijft op dit apparaat.">Your saved JourHelp pages and private support tools in one place. Local saving is optional and stays on this device.</p>
-        <div class="hero-btns">
-          <button class="btn-primary" onclick="showPage('calm-plan',null)" data-en="Open Calm Plan" data-nl="Open Rustplan">Open Calm Plan</button>
-          <button class="btn-ghost" onclick="showPage('autism-home',null);scrollSec('aut-sec-tools')" data-en="Open support tools" data-nl="Open steuntools">Open support tools</button>
-          <button class="btn-ghost" onclick="openCookieSettings()" data-en="Storage settings" data-nl="Opslaginstellingen">Storage settings</button>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="sec-hd"><div class="sec-icon-wrap">★</div><h2 data-en="Saved pages" data-nl="Opgeslagen pagina's">Saved pages</h2></div>
-        <div class="divider"></div>
-        <p data-en="Save any guide, tool, or section so you can return when your brain is not in search mode." data-nl="Sla gidsen, tools of onderdelen op zodat je later makkelijk terug kunt wanneer zoeken te veel is.">Save any guide, tool, or section so you can return when your brain is not in search mode.</p>
-        <div id="savedSectionsList"></div>
-      </div>
-
-      <div class="section">
-        <div class="sec-hd"><div class="sec-icon-wrap">♡</div><h2 data-en="Calm Plan" data-nl="Rustplan">Calm Plan</h2></div>
-        <div class="divider"></div>
-        <div id="toolboxCalmSummary"></div>
-      </div>
-
-      <div class="section">
-        <div class="sec-hd"><div class="sec-icon-wrap">🧰</div><h2 data-en="Autism support tools" data-nl="Autisme steuntools">Autism support tools</h2></div>
-        <div class="divider"></div>
-        <div class="toolbox-grid" id="toolboxToolsGrid"></div>
+    <!-- PERSONAL SUPPORT DASHBOARD -->
+<div class="page" id="page-toolbox">
+  <header class="jh-dash-hero">
+    <div class="jh-dash-hero-main">
+      <div class="jh-dash-eyebrow"><span aria-hidden="true">♡</span><span data-en="Your personal space" data-nl="Jouw persoonlijke ruimte">Your personal space</span></div>
+      <h1 class="jh-dash-title" data-en="My Toolbox" data-nl="Mijn Toolbox">My Toolbox</h1>
+      <p class="jh-dash-lead" data-en="A little corner of JourHelp for the things that help you. Keep useful guides together, prepare for conversations and make tools that fit your own needs." data-nl="Een eigen hoekje van JourHelp voor wat jou helpt. Bewaar nuttige uitleg, bereid gesprekken voor en maak hulpmiddelen die passen bij jouw behoeften.">A little corner of JourHelp for the things that help you. Keep useful guides together, prepare for conversations and make tools that fit your own needs.</p>
+      <div class="jh-dash-actions">
+        <button type="button" class="btn-primary" onclick="showPage('calm-plan',null)" data-en="Open my Calm Plan" data-nl="Open mijn Rustplan">Open my Calm Plan</button>
+        <button type="button" class="btn-ghost" onclick="scrollSec('jh-dash-saved')" data-en="See my saved pages" data-nl="Bekijk bewaarde pagina's">See my saved pages</button>
       </div>
     </div>
+    <div class="jh-dash-hero-art" aria-hidden="true">
+      <svg viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="jh-dash-paper" x1="25" y1="0" x2="180" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fde7ef"/></linearGradient></defs><circle cx="110" cy="85" r="77" fill="currentColor" opacity=".055"/><rect x="43" y="41" width="116" height="111" rx="13" transform="rotate(-11 43 41)" fill="currentColor" opacity=".14"/><rect x="65" y="21" width="104" height="122" rx="13" transform="rotate(9 65 21)" fill="url(#jh-dash-paper)" stroke="currentColor" stroke-opacity=".43"/><path d="M92 66c-9-11-23 4-9 13l16 11 15-15c12-12-5-23-14-10l-4 5-4-4z" fill="currentColor" opacity=".65"/><path d="m87 105 53 8m-56 4 41 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".38"/><path d="M39 54v10m-5-5h10M179 37v20m-10-10h20M178 127v10m-5-5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg>
+    </div>
+  </header>
+  <div class="jh-dash-settings">
+    <div class="jh-dash-setting">
+      <span class="jh-dash-setting-icon" aria-hidden="true">◉</span>
+      <div><h2 data-en="Your data, your choice" data-nl="Jouw gegevens, jouw keuze">Your data, your choice</h2><p data-en="Saving is optional and stays in this browser on this device. Choose or change your permission at any time." data-nl="Opslaan is optioneel en blijft in deze browser op dit apparaat. Je kunt je keuze altijd instellen of wijzigen.">Saving is optional and stays in this browser on this device. Choose or change your permission at any time.</p><button type="button" class="jh-dash-text-btn" onclick="openCookieSettings()" data-en="Storage settings →" data-nl="Opslaginstellingen →">Storage settings →</button></div>
+    </div>
+    <div class="jh-dash-setting">
+      <span class="jh-dash-setting-icon" aria-hidden="true">☼</span>
+      <div><h2 data-en="Make it quieter" data-nl="Maak het rustiger">Make it quieter</h2><p data-en="The existing low-stimulation mode makes the site visually calmer. Change it whenever you like." data-nl="De bestaande prikkelarme modus maakt de website visueel rustiger. Wijzig deze wanneer je wilt.">The existing low-stimulation mode makes the site visually calmer. Change it whenever you like.</p><button type="button" class="jh-dash-text-btn jh-dash-low-btn" onclick="toggleLowStim()"><span class="jh-dash-low-off" data-en="Enable low stimulation →" data-nl="Zet prikkelarm aan →">Enable low stimulation →</span><span class="jh-dash-low-on" data-en="Disable low stimulation →" data-nl="Zet prikkelarm uit →">Disable low stimulation →</span></button></div>
+    </div>
+  </div>
+  <section class="section jh-dash-section" id="jh-dash-tools" aria-labelledby="jh-dash-tools-title">
+    <div class="jh-dash-section-heading"><div><p class="jh-dash-kicker" data-en="01 · Create" data-nl="01 · Maken">01 · Create</p><h2 id="jh-dash-tools-title" data-en="Choose a support tool" data-nl="Kies een steuntool">Choose a support tool</h2><p data-en="Pick just one thing to work on. There is no order you have to follow." data-nl="Kies één ding om aan te werken. Er is geen vaste volgorde die je moet volgen.">Pick just one thing to work on. There is no order you have to follow.</p></div></div>
+    <div class="jh-dash-quick-grid">
+      <button type="button" class="jh-dash-quick" onclick="showPage('calm-plan',null)"><span class="jh-dash-icon" aria-hidden="true">♡</span><span class="jh-dash-quick-body"><strong data-en="Calm Plan" data-nl="Rustplan">Calm Plan</strong><small data-en="Gather your early signs, comforts and preferred support." data-nl="Verzamel jouw signalen, fijne dingen en gewenste steun.">Gather your early signs, comforts and preferred support.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-tools');scrollSec('aut-sensory-tool')"><span class="jh-dash-icon" aria-hidden="true">≋</span><span class="jh-dash-quick-body"><strong data-en="Sensory profile" data-nl="Sensorisch profiel">Sensory profile</strong><small data-en="Record your sensory likes, dislikes and needs." data-nl="Noteer je sensorische voorkeuren en behoeften.">Record your sensory likes, dislikes and needs.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-tools');scrollSec('aut-support-tool')"><span class="jh-dash-icon" aria-hidden="true">+</span><span class="jh-dash-quick-body"><strong data-en="Support card" data-nl="Steunkaart">Support card</strong><small data-en="Explain how people can support you in your own words." data-nl="Leg in jouw woorden uit hoe anderen je kunnen steunen.">Explain how people can support you in your own words.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-tools');scrollSec('aut-id-tool')"><span class="jh-dash-icon" aria-hidden="true">ID</span><span class="jh-dash-quick-body"><strong data-en="Autism card" data-nl="Autismekaart">Autism card</strong><small data-en="Prepare a short, shareable explanation of your needs." data-nl="Maak een korte, deelbare uitleg over jouw behoeften.">Prepare a short, shareable explanation of your needs.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-request-tools');scrollSec('aut-sec-accommodation-generator')"><span class="jh-dash-icon" aria-hidden="true">✉</span><span class="jh-dash-quick-body"><strong data-en="Accommodation request" data-nl="Aanpassingsverzoek">Accommodation request</strong><small data-en="Put a request for adjustments into clear words." data-nl="Formuleer een duidelijk verzoek voor aanpassingen.">Put a request for adjustments into clear words.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-request-tools');scrollSec('aut-sec-boundary-builder')"><span class="jh-dash-icon" aria-hidden="true">“ ”</span><span class="jh-dash-quick-body"><strong data-en="Boundary script" data-nl="Grens-script">Boundary script</strong><small data-en="Prepare what you want to say before a conversation." data-nl="Bereid voor wat je wilt zeggen vóór een gesprek.">Prepare what you want to say before a conversation.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-request-tools');scrollSec('aut-sec-explain-autism')"><span class="jh-dash-icon" aria-hidden="true">Aa</span><span class="jh-dash-quick-body"><strong data-en="Explain autism" data-nl="Autisme uitleggen">Explain autism</strong><small data-en="Create a personal explanation to share if you want to." data-nl="Maak een persoonlijke uitleg om eventueel te delen.">Create a personal explanation to share if you want to.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+      <button type="button" class="jh-dash-quick" onclick="openChapter('autism-home','aut-sec-special-interests');scrollSec('aut-interest-tool')"><span class="jh-dash-icon" aria-hidden="true">☆</span><span class="jh-dash-quick-body"><strong data-en="Special interest card" data-nl="Speciale interessekaart">Special interest card</strong><small data-en="Make room for the things you love." data-nl="Maak ruimte voor de dingen waar je van houdt.">Make room for the things you love.</small></span><span aria-hidden="true" class="jh-dash-arrow">→</span></button>
+    </div>
+    <button type="button" class="jh-dash-text-btn jh-dash-more" onclick="openChapter('autism-home','aut-sec-tools')" data-en="Explore all autism support tools →" data-nl="Bekijk alle autisme-steuntools →">Explore all autism support tools →</button>
+  </section>
+  <div class="jh-dash-overview">
+    <section class="section jh-dash-section" id="jh-dash-saved" aria-labelledby="jh-dash-saved-title">
+      <p class="jh-dash-kicker" data-en="02 · Revisit" data-nl="02 · Opnieuw bekijken">02 · Revisit</p>
+      <h2 id="jh-dash-saved-title" data-en="Saved pages" data-nl="Opgeslagen pagina's">Saved pages</h2>
+      <p data-en="Use the Save page button in the site's navigation to collect useful resources here when local saving is enabled. Organise what you save by purpose." data-nl="Gebruik de knop Pagina opslaan in de navigatie om nuttige informatie hier te verzamelen als lokaal opslaan aanstaat. Orden bewaarde pagina's op doel.">Use the Save page button in the site's navigation to collect useful resources here when local saving is enabled. Organise what you save by purpose.</p>
+      <div id="savedSectionsList"></div>
+    </section>
+    <section class="section jh-dash-section" id="jh-dash-calm" aria-labelledby="jh-dash-calm-title">
+      <p class="jh-dash-kicker" data-en="03 · Prepare" data-nl="03 · Voorbereiden">03 · Prepare</p>
+      <h2 id="jh-dash-calm-title" data-en="My Calm Plan" data-nl="Mijn Rustplan">My Calm Plan</h2>
+      <p data-en="Your own reminders, available here for easy reference." data-nl="Jouw persoonlijke herinneringen, hier gemakkelijk terug te vinden.">Your own reminders, available here for easy reference.</p>
+      <div id="toolboxCalmSummary"></div>
+    </section>
+  </div>
+  <section class="section jh-dash-section" id="jh-dash-created" aria-labelledby="jh-dash-created-title">
+    <p class="jh-dash-kicker" data-en="04 · Review" data-nl="04 · Terugkijken">04 · Review</p>
+    <h2 id="jh-dash-created-title" data-en="My support tools" data-nl="Mijn steuntools">My support tools</h2>
+    <p data-en="A preview of the tools you have created. Return to the corresponding tool above whenever you want to update it." data-nl="Een overzicht van de hulpmiddelen die je hebt gemaakt. Open de bijbehorende tool hierboven als je iets wilt aanpassen.">A preview of the tools you have created. Return to the corresponding tool above whenever you want to update it.</p>
+    <div class="toolbox-grid" id="toolboxToolsGrid"></div>
+  </section>
+</div>
+
 
     <!-- CALM PLAN -->
     <div class="page" id="page-calm-plan">
@@ -2033,7 +2217,9 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
       <div class="footer-col">
         <h3 data-en="Learn" data-nl="Leren">Learn</h3>
         <ul class="footer-links">
-          <li><a href="#ocd" onclick="setTopic('ocd',document.querySelector('.topic-tab'))" data-en="OCD guide" data-nl="OCS gids">OCD guide</a></li>
+          <li><a href="./" onclick="showPage('home',null);return false" data-en="Home" data-nl="Home">Home</a></li>
+          <li><a href="#library" onclick="openLibrary('all');return false" data-en="Knowledge library" data-nl="Kennisbibliotheek">Knowledge library</a></li>
+          <li><a href="#ocd" onclick="setTopic('ocd',document.querySelector('.topic-tab'));return false" data-en="OCD guide" data-nl="OCS gids">OCD guide</a></li>
           <li><a href="#" onclick="setTopic('autism',document.querySelectorAll('.topic-tab')[1]);return false" data-en="Autism guide" data-nl="Autisme gids">Autism guide</a></li>
           <li><a href="#did" onclick="setTopic('did',document.querySelectorAll('.topic-tab')[2]);return false" data-en="DID guide" data-nl="DIS gids">DID guide</a></li>
           <li><a href="#ocd-quiz" onclick="showPage('ocd-quiz',null)" data-en="Self-assessment" data-nl="Zelfbeoordeling">Self-assessment</a></li>
@@ -2108,6 +2294,7 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
       </div>
       <button class="mini-btn" onclick="closeOverwhelmMode()" type="button" data-en="Exit" data-nl="Sluiten">Exit</button>
     </div>
+    <p class="jh-overwhelm-caution" data-en="A low-demand reset for everyday overwhelm, not an emergency service. If you are in immediate danger, contact your local emergency services." data-nl="Een prikkelarme pauze voor alledaagse overbelasting, geen crisisdienst. Ben je in direct gevaar, neem dan contact op met de lokale hulpdiensten.">A low-demand reset for everyday overwhelm, not an emergency service. If you are in immediate danger, contact your local emergency services.</p>
     <div class="overwhelm-step">
       <div class="overwhelm-symbol" id="overwhelmSymbol">1</div>
       <div class="overwhelm-title" id="overwhelmTitle"></div>
@@ -2120,6 +2307,7 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
   </div>
 </div>
 
+<script src="jh-library.js?v=1"></script>
 <script>
 let lang='en',topic='autism';
 let ocdQuizAnswers=[],autQuizAnswers=[],maskingAnswers=[];
@@ -2135,10 +2323,14 @@ let resourceFilters={ocd:'All',autism:'All'};
 let pendingGlossarySlug='';
 let overwhelmIndex=0;
 let lowStim=false;
+let currentOCDTypeId='';
+let overwhelmReturnFocus=null;
 let cookieMode='first';
 let autismStudiesData=null;
 
 const PAGE_SLUGS={
+  home:'home',
+  library:'library',
   'autism-home':'autism',
   'ocd-home':'ocd',
   'did-home':'did',
@@ -2205,32 +2397,45 @@ document.addEventListener('click',event=>{
   if(menu?.classList.contains('open')&&!menu.contains(event.target)&&!btn?.contains(event.target))closeMegaMenu();
 });
 function navTo(page,sec){
+  if(sec&&JHHub.isChapter(page,sec)){openChapter(page,sec);return;}
   showPage(page,null);
   if(sec)scrollSec(sec);
 }
 function pageSlug(page){return PAGE_SLUGS[page]||page;}
 function sectionSlug(section){return SECTION_SLUGS[section]||section;}
 function pageFromSlug(slug){return PAGE_BY_SLUG[slug]||slug.replace(/^page-/,'');}
-function sectionFromSlug(slug){return SECTION_BY_SLUG[slug]||slug;}
+function sectionFromSlug(slug,page=''){
+  const root=document.getElementById('page-'+page);
+  if(root){
+    const match=Object.entries(SECTION_SLUGS).find(([id,value])=>value===slug&&root.contains(document.getElementById(id)));
+    if(match)return match[0];
+    const direct=document.getElementById(slug);if(direct&&root.contains(direct))return slug;
+  }
+  return SECTION_BY_SLUG[slug]||slug;
+}
 function setRouteHash(hash){
   const next=window.location.pathname+window.location.search+(hash?`#${hash}`:'');
   history.replaceState(null,'',next);
 }
 function routeHash(page,section){
+  const chapter=JHHub.current();
+  if(section&&chapter?.page===page&&chapter?.section===section)return `read/${pageSlug(page)}/${sectionSlug(section)}`;
+  if(page==='ocd-type'&&currentOCDTypeId)return `ocd-type/${currentOCDTypeId}`;
   if(section)return `${pageSlug(page)}/${sectionSlug(section)}`;
-  return page==='autism-home'?'':pageSlug(page);
+  return page==='home'?'':pageSlug(page);
 }
 function syncTopicForPage(page){
-  const next=page.startsWith('ocd')?'ocd':page.startsWith('autism')?'autism':page.startsWith('did')?'did':topic;
-  if(next===topic)return;
-  topic=next;
+  const next=page.startsWith('ocd')?'ocd':page.startsWith('autism')?'autism':page.startsWith('did')?'did':'';
   const tabs=document.querySelectorAll('.topic-tab');
-  tabs.forEach(b=>b.classList.remove('active'));
-  const tabIndex={ocd:0,autism:1,did:2}[next]??1;
-  tabs[tabIndex]?.classList.add('active');
-  buildSidebar();
+  tabs.forEach((b,i)=>{
+    const yes=next!==''&&i===({ocd:0,autism:1,did:2}[next]);
+    b.classList.toggle('active',yes);b.setAttribute('aria-pressed',String(yes));
+  });
+  if(next&&next!==topic){topic=next;buildSidebar();}
 }
 function showPage(id,navEl){
+  if(!document.getElementById('page-'+id))return;
+  JHHub.clearChapter();
   syncTopicForPage(id);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const pg=document.getElementById('page-'+id);
@@ -2244,13 +2449,22 @@ function showPage(id,navEl){
   updateReadingProgress();
   if(window.innerWidth<=900){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
   if(navEl){document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('act'));navEl.classList.add('act');}
+  JHHub.onPage(id);
 }
-function scrollSec(id){setTimeout(()=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});updateShareUrl(null,id);updateSaveButton();},50)}
+function scrollSec(id){
+  if(JHHub.scrollWithinChapter(id))return;
+  setTimeout(()=>{
+    document.getElementById(id)?.scrollIntoView({behavior:lowStim||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+    updateShareUrl(null,JHHub.current()?.section||id);updateSaveButton();
+  },50);
+}
 function activePageId(){
   const page=document.querySelector('.page.active');
-  return page?page.id.replace(/^page-/,''):'autism-home';
+  return page?page.id.replace(/^page-/,''):'home';
 }
 function visibleSectionId(){
+  if(JHHub.current())return JHHub.current().section;
+  if(activePageId()==='ocd-type'&&currentOCDTypeId)return currentOCDTypeId;
   const active=document.querySelector('.page.active');
   if(!active)return '';
   const sections=[...active.querySelectorAll('.section[id],.crisis-box[id],.tool-box[id]')].filter(el=>el.id&&!el.id.startsWith('page-'));
@@ -2315,9 +2529,18 @@ function updateFloatingReadTools(){
 function applyHashRoute(){
   const raw=window.location.hash.replace(/^#/,'');
   if(!raw)return false;
-  const [rawPage,rawSection]=raw.split('/');
+  const [kind,part1,part2]=raw.split('/');
+  if(kind==='read'&&part1&&part2){
+    const chapterPage=pageFromSlug(part1),chapterSection=sectionFromSlug(part2,chapterPage);
+    if(JHHub.isChapter(chapterPage,chapterSection)){openChapter(chapterPage,chapterSection);return true;}
+  }
+  const rawPage=kind,rawSection=part1;
   const page=pageFromSlug(rawPage);
-  const section=rawSection?sectionFromSlug(rawSection):'';
+  const section=rawSection?sectionFromSlug(rawSection,page):'';
+  if(page==='ocd-type'){
+    if(rawSection&&OCD_TYPES[lang].some(t=>t.id===rawSection)){openOCDType(rawSection);return true;}
+    openChapter('ocd-home','ocd-sec-types');return true;
+  }
   if(!page||!document.getElementById('page-'+page))return false;
   if(page==='glossary'&&rawSection?.startsWith('term-'))pendingGlossarySlug=rawSection.replace(/^term-/,'');
   showPage(page,null);
@@ -2334,6 +2557,7 @@ function setTopic(t,btn){
 }
 function setLang(l){
   lang=l;
+  document.documentElement.lang=l;
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
   document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+l);if(v!==null)el.innerHTML=v;});
   document.querySelectorAll('[data-placeholder-en]').forEach(el=>{const v=el.getAttribute('data-placeholder-'+l);if(v!==null)el.setAttribute('placeholder',v);});
@@ -2349,6 +2573,8 @@ function setLang(l){
   renderLowStim();
   updateSaveButton();
   renderCookieBanner();
+  if(activePageId()==='ocd-type'&&currentOCDTypeId)openOCDType(currentOCDTypeId);
+  JHHub.refresh();
 }
 function sendContactRequest(e){
   e.preventDefault();
@@ -2774,13 +3000,29 @@ function overwhelmSteps(){
     ];
 }
 function openOverwhelmMode(){
+  overwhelmReturnFocus=document.activeElement;
   overwhelmIndex=0;
   document.getElementById('overwhelmOverlay')?.classList.add('open');
+  document.body.classList.add('jh-overwhelm-open');
   renderOverwhelmStep();
+  document.querySelector('#overwhelmOverlay button')?.focus({preventScroll:true});
 }
 function closeOverwhelmMode(){
   document.getElementById('overwhelmOverlay')?.classList.remove('open');
+  document.body.classList.remove('jh-overwhelm-open');
+  if(overwhelmReturnFocus?.isConnected)overwhelmReturnFocus.focus({preventScroll:true});
+  overwhelmReturnFocus=null;
 }
+document.addEventListener('keydown',e=>{
+  const overlay=document.getElementById('overwhelmOverlay');if(!overlay?.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();closeOverwhelmMode();return;}
+  if(e.key==='Tab'){
+    const buttons=[...overlay.querySelectorAll('button:not([disabled])')];
+    const first=buttons[0],last=buttons.at(-1);
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+  }
+});
 function renderOverwhelmStep(){
   const steps=overwhelmSteps(),step=steps[overwhelmIndex];
   document.getElementById('overwhelmKicker').textContent=lang==='en'?'Overwhelm reset':'Overprikkeling reset';
@@ -2803,11 +3045,13 @@ function prevOverwhelmStep(){
 
 function pageTitle(page,section=''){
   if(page==='ocd-type'){
+    const type=OCD_TYPES[lang].find(t=>t.id===(section||currentOCDTypeId));
+    if(type)return type.title;
     const title=document.querySelector('#ocd-type-detail h1')?.textContent?.trim();
     return title||'OCD type';
   }
   const target=section?document.getElementById(section):document.getElementById('page-'+page);
-  const heading=target?.querySelector('h1,h2')?.textContent?.trim();
+  const heading=target?.querySelector('h1,h2,.crisis-title')?.textContent?.trim();
   if(heading)return heading;
   return page.replace(/-/g,' ');
 }
@@ -2827,6 +3071,7 @@ function updateSaveButton(){
   btn.setAttribute('aria-label',lang==='en'?(saved?'Saved':'Save page'):(saved?'Opgeslagen':'Pagina opslaan'));
   btn.setAttribute('aria-pressed',String(saved));
   btn.innerHTML=`<span class="save-icon" aria-hidden="true">${saved?'★':'☆'}</span><span class="save-text">${lang==='en'?(saved?'Saved':'Save page'):(saved?'Opgeslagen':'Pagina opslaan')}</span>`;
+  JHHub.syncBookmark();
 }
 function toggleSaveCurrent(){
   const target=getCurrentSaveTarget();
@@ -2841,6 +3086,9 @@ function toggleSaveCurrent(){
   renderToolbox();
 }
 function openSavedItem(page,section){
+  if(page==='ocd-type'&&section&&OCD_TYPES[lang].some(t=>t.id===section)){openOCDType(section);return;}
+  if(page==='ocd-type'){openChapter('ocd-home','ocd-sec-types');return;}
+  if(section&&JHHub.isChapter(page,section)){openChapter(page,section);return;}
   showPage(page,null);
   if(section)scrollSec(section);
 }
@@ -2909,7 +3157,7 @@ function renderToolbox(){
 }
 function getSearchItems(){
   const bothTopics=[...getMainLinksFor('autism'),...getMainLinksFor('ocd'),...getMainLinksFor('did')];
-  const routeItems=bothTopics.map(item=>({type:lang==='en'?'Page':'Pagina',title:linkLabel(item),body:item.sec?pageTitle(item.page,item.sec):'',page:item.page,section:item.sec||''}));
+  const routeItems=[{page:'home',en:'JourHelp home',nl:'JourHelp home'},{page:'library',en:'Knowledge library',nl:'Kennisbibliotheek'},...bothTopics].map(item=>({type:lang==='en'?'Page':'Pagina',title:linkLabel(item),body:item.sec?pageTitle(item.page,item.sec):'',page:item.page,section:item.sec||''}));
   const ocdTypeItems=OCD_TYPES[lang].map(t=>({type:lang==='en'?'OCD type':'OCS type',title:t.title,body:t.short,page:'ocd-type',section:'',action:()=>openOCDType(t.id)}));
   const glossaryItems=GLOSSARY_TERMS.map(item=>({type:item.cat,title:item[lang].term,body:item[lang].desc,page:'glossary',section:'',action:()=>openGlossaryTerm(slugify(item[lang].term))}));
   const resourceItems=[...OCD_RES[lang].sections.flatMap(s=>s.items.map(i=>({type:lang==='en'?'OCD resource':'OCS bron',title:i.name,body:i.desc,page:'ocd-resources',section:''}))),...AUT_RES[lang].sections.flatMap(s=>s.items.map(i=>({type:lang==='en'?'Autism resource':'Autisme bron',title:i.name,body:i.desc,page:'autism-resources',section:''})))];
@@ -3052,6 +3300,7 @@ function buildMegaMenu(){
   const topicHome=isOCD?'ocd-home':isDID?'did-home':'autism-home';
   const topicCommunity=isOCD?'ocd-sec-community':isDID?'did-sec-community':'aut-sec-community';
   const essentials=[
+    {page:'home',en:'Home',nl:'Home'},{page:'library',en:'Knowledge library',nl:'Kennisbibliotheek'},
     {page:topicHome,sec:topicCommunity,en:'Community',nl:'Community'},
     {page:'about-me',en:'About me',nl:'Over mij'},
     {page:'disclaimer',en:'Disclaimer',nl:'Disclaimer'},
@@ -3582,6 +3831,7 @@ function renderOCDHome(){
 }
 function openOCDType(typeId){
   const t=OCD_TYPES[lang].find(x=>x.id===typeId);if(!t)return;
+  currentOCDTypeId=typeId;
   document.getElementById('ocd-type-detail').innerHTML=`
     <div class="type-hero"><div class="type-badge">${lang==='en'?'OCD Type':'OCS Type'}</div><h1>${t.emoji} ${t.title}</h1><p>${t.overview}</p></div>
     <div class="detail-section"><h3>${lang==='en'?'In depth':'Meer detail'}</h3>${t.detail.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>
@@ -4005,7 +4255,7 @@ renderLowStim();
 window.addEventListener('scroll',()=>{updateReadingProgress();updateFloatingReadTools();updateSaveButton();},{passive:true});
 window.addEventListener('resize',()=>{updateReadingProgress();updateFloatingReadTools();});
 document.addEventListener('click',e=>{if(!e.target.closest('.global-search-wrap'))closeGlobalSearch();});
-if(!applyHashRoute())updateShareUrl();
+if(!applyHashRoute())showPage('home',null);
 updateSaveButton();
 updateReadingProgress();
 updateFloatingReadTools();

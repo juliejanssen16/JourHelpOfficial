@@ -1,0 +1,63 @@
+/* Personal support dashboard: only presentation, existing saves and actions remain unchanged. */
+#page-toolbox .jh-dash-hero {
+  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr);align-items:center;
+  gap:clamp(1rem,3vw,2.5rem);padding:clamp(1.5rem,4vw,3rem);
+  margin:0 0 1.25rem;border:1px solid var(--border);border-radius:1.55rem;
+  background:linear-gradient(125deg,var(--surface) 30%,var(--surface2));
+}
+#page-toolbox .jh-dash-eyebrow {display:flex;align-items:center;gap:.45rem;color:var(--p-strong);font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+#page-toolbox .jh-dash-title {font-size:clamp(2rem,4vw,3.8rem);line-height:1.06;font-weight:760;letter-spacing:-.048em;margin:.65rem 0 1rem;color:var(--text);overflow-wrap:anywhere}
+#page-toolbox .jh-dash-lead {max-width:39rem;font-size:1rem;line-height:1.8;margin:0;color:var(--text2)}
+#page-toolbox .jh-dash-actions {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:1.45rem}
+#page-toolbox .jh-dash-actions>button {white-space:normal;min-height:44px;text-align:center}
+#page-toolbox .jh-dash-hero-art {color:var(--p-strong);display:flex;justify-content:center;align-items:center;pointer-events:none}
+#page-toolbox .jh-dash-hero-art svg {width:100%;max-width:16.5rem;height:auto}
+#page-toolbox .jh-dash-settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 2.5rem}
+#page-toolbox .jh-dash-setting {display:flex;align-items:flex-start;gap:.9rem;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:1.25rem;padding:1.25rem}
+#page-toolbox .jh-dash-setting-icon,#page-toolbox .jh-dash-icon {background:var(--surface2);color:var(--p-strong);border-radius:.8rem;display:grid;place-items:center;flex:none;width:2.55rem;height:2.55rem;font-weight:650;font-size:1rem}
+#page-toolbox .jh-dash-setting h2 {font-size:.98rem;line-height:1.35;color:var(--text);margin:0 0 .35rem;font-weight:740}
+#page-toolbox .jh-dash-setting p {font-size:.88rem;color:var(--text2);line-height:1.7;margin:0 0 .3rem}
+#page-toolbox .jh-dash-text-btn {appearance:none;background:transparent;border:0;color:var(--p-strong);font:inherit;font-weight:700;font-size:.88rem;text-align:left;padding:.45rem 0;min-height:44px;cursor:pointer;text-underline-offset:.2em}
+#page-toolbox .jh-dash-text-btn:hover{text-decoration:underline}
+#page-toolbox .jh-dash-low-on {display:none}
+body.low-stim #page-toolbox .jh-dash-low-on {display:inline}
+body.low-stim #page-toolbox .jh-dash-low-off {display:none}
+body.low-stim #page-toolbox .jh-dash-hero-art {visibility:hidden}
+#page-toolbox .jh-dash-section {margin:0 0 1.5rem;padding:clamp(1.15rem,2.7vw,2rem);min-width:0;border:1px solid var(--border);background:var(--surface);border-radius:1.35rem}
+#page-toolbox .jh-dash-section h2{color:var(--text);font-size:clamp(1.28rem,2vw,1.65rem);letter-spacing:-.025em;margin:.3rem 0 .55rem;line-height:1.25;font-weight:730}
+#page-toolbox .jh-dash-section .jh-dash-kicker{font-size:.75rem;line-height:1.4;margin:0;text-transform:uppercase;letter-spacing:.1em;color:var(--p-strong);font-weight:750}
+#page-toolbox .jh-dash-section>p:not(.jh-dash-kicker),#page-toolbox .jh-dash-section-heading p:not(.jh-dash-kicker){font-size:.9rem;line-height:1.75;color:var(--text2);margin:.5rem 0 1rem}
+#page-toolbox .jh-dash-quick-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.25rem}
+#page-toolbox .jh-dash-quick {appearance:none;display:flex;align-items:center;gap:.82rem;width:100%;min-width:0;min-height:88px;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:1rem;text-align:left;font:inherit;color:var(--text);cursor:pointer;transition:background .25s ease,border-color .25s ease}
+#page-toolbox .jh-dash-quick:hover {background:var(--surface2);border-color:var(--border2)}
+#page-toolbox .jh-dash-quick-body {flex:1;min-width:0;display:grid;gap:.3rem}
+#page-toolbox .jh-dash-quick-body strong {font-weight:735;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+#page-toolbox .jh-dash-quick-body small {font-size:.8rem;line-height:1.55;color:var(--text2);overflow-wrap:anywhere}
+#page-toolbox .jh-dash-arrow {color:var(--p-strong);flex:none;font-size:1.1rem}
+#page-toolbox .jh-dash-more {margin-top:.65rem}
+#page-toolbox button:focus-visible {outline:3px solid var(--p-strong);outline-offset:3px}
+#page-toolbox .jh-dash-overview {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem}
+#page-toolbox .jh-dash-overview .jh-dash-section {height:100%;min-width:0}
+#page-toolbox .toolbox-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-toolbox .toolbox-card {min-height:0;min-width:0;background:var(--bg);border-radius:.9rem}
+#page-toolbox .toolbox-card-text,#page-toolbox .support-preview,#page-toolbox .saved-item-title,#page-toolbox .saved-item-meta{overflow-wrap:anywhere;word-break:normal}
+#page-toolbox .saved-item {flex-wrap:wrap}
+#page-toolbox .saved-actions {flex-wrap:wrap;max-width:100%}
+#page-toolbox .saved-group-select {max-width:100%}
+#jh-dash-tools,#jh-dash-saved,#jh-dash-calm,#jh-dash-created,#aut-sensory-tool,#aut-support-tool,#aut-id-tool,#aut-interest-tool {scroll-margin-top:7rem}
+@media (max-width:1050px) {
+  #page-toolbox .jh-dash-hero {grid-template-columns:minmax(0,1.7fr) minmax(0,.55fr)}
+  #page-toolbox .jh-dash-overview {grid-template-columns:minmax(0,1fr)}
+  #page-toolbox .jh-dash-overview .jh-dash-section {height:auto}
+}
+@media (max-width:700px) {
+  #page-toolbox .jh-dash-hero,#page-toolbox .jh-dash-settings,#page-toolbox .jh-dash-quick-grid,#page-toolbox .toolbox-grid {grid-template-columns:minmax(0,1fr)}
+  #page-toolbox .jh-dash-hero-art {display:none}
+  #page-toolbox .jh-dash-actions {align-items:stretch}
+  #page-toolbox .jh-dash-actions>button {flex:1 1 11rem}
+  #page-toolbox .jh-dash-settings {margin-bottom:1.5rem}
+  #page-toolbox .jh-dash-setting {padding:1rem}
+  #page-toolbox .jh-dash-quick {padding:.8rem;min-height:78px}
+}
+body.low-stim #page-toolbox .jh-dash-quick {transition:none}
+@media (prefers-reduced-motion:reduce) {#page-toolbox .jh-dash-quick{transition:none}}
