@@ -1081,6 +1081,8 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
   .card,.treat-card,.story-card,.res-card,.info-card,.need-card,.toolbox-card,.path-node{padding:.95rem}
 }
 </style>
+<meta name="theme-color" content="#fcfafb">
+<link rel="stylesheet" href="jourhelp-studio.css?v=1">
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgressBar"></div></div>
@@ -1117,7 +1119,7 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
 
 <div class="menu-row">
   <div class="menu-row-inner">
-    <button class="mega-menu-btn" id="megaMenuBtn" onclick="toggleMegaMenu()" onmouseenter="openMegaMenu()" onfocus="openMegaMenu()" type="button" aria-expanded="false">
+    <button class="mega-menu-btn" id="megaMenuBtn" onclick="toggleMegaMenu()" type="button" aria-expanded="false">
       <span class="mega-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
       <span data-en="Menu" data-nl="Menu">Menu</span>
     </button>
@@ -1128,10 +1130,9 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
       <div class="global-search-results" id="globalSearchResults"></div>
     </div>
   </div>
-</div>
-
-<div class="mega-menu" id="megaMenu" aria-label="Main menu" onmouseenter="openMegaMenu()" onmouseleave="closeMegaMenu()">
-  <div class="mega-menu-grid" id="megaMenuGrid"></div>
+  <div class="mega-menu" id="megaMenu" aria-label="Main menu">
+    <div class="mega-menu-grid" id="megaMenuGrid"></div>
+  </div>
 </div>
 
 <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
@@ -1959,7 +1960,7 @@ body.low-stim .footer-wordmark{color:#f1f2f3;-webkit-text-stroke:0}
             <button class="btn-ghost" onclick="showPage('autism-home',null)" data-en="Back to autism guide" data-nl="Terug naar autisme gids">Back to autism guide</button>
           </div>
         </div>
-        <img class="about-photo" src="Assets/JulieJanssen.png" alt="Julie Janssen">
+        <img class="about-photo" src="Assets/JulieJanssen-2026.jpg" alt="Julie Janssen">
       </div>
 
       <div class="section">
@@ -2182,10 +2183,26 @@ function toggleMegaMenu(){
   const menu=document.getElementById('megaMenu'),btn=document.getElementById('megaMenuBtn');
   if(!menu||!btn)return;
   const open=!menu.classList.contains('open');
+  if(open){
+    const row=btn.closest('.menu-row');
+    const space=window.innerHeight-(row?.getBoundingClientRect().bottom||0)-16;
+    menu.style.maxHeight=Math.max(140,space)+'px';
+  }
   menu.classList.toggle('open',open);
   btn.classList.toggle('open',open);
   btn.setAttribute('aria-expanded',open?'true':'false');
 }
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&document.getElementById('megaMenu')?.classList.contains('open')){
+    closeMegaMenu();
+    document.getElementById('megaMenuBtn')?.focus();
+  }
+});
+document.addEventListener('click',event=>{
+  const menu=document.getElementById('megaMenu');
+  const btn=document.getElementById('megaMenuBtn');
+  if(menu?.classList.contains('open')&&!menu.contains(event.target)&&!btn?.contains(event.target))closeMegaMenu();
+});
 function navTo(page,sec){
   showPage(page,null);
   if(sec)scrollSec(sec);
@@ -2208,7 +2225,7 @@ function syncTopicForPage(page){
   topic=next;
   const tabs=document.querySelectorAll('.topic-tab');
   tabs.forEach(b=>b.classList.remove('active'));
-  const tabIndex={ocd:0,autism:1,did:2}[next]||1;
+  const tabIndex={ocd:0,autism:1,did:2}[next]??1;
   tabs[tabIndex]?.classList.add('active');
   buildSidebar();
 }
@@ -2219,7 +2236,7 @@ function showPage(id,navEl){
   if(pg)pg.classList.add('active');
   closeMegaMenu();
   closeGlobalSearch();
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:'instant'});
   updateShareUrl(id);
   updateSaveButton();
   renderToolbox();
@@ -2230,7 +2247,7 @@ function showPage(id,navEl){
 function scrollSec(id){setTimeout(()=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});updateShareUrl(null,id);updateSaveButton();},50)}
 function activePageId(){
   const page=document.querySelector('.page.active');
-  return page?page.id.replace('page-'):'autism-home';
+  return page?page.id.replace(/^page-/,''):'autism-home';
 }
 function visibleSectionId(){
   const active=document.querySelector('.page.active');
@@ -2806,6 +2823,8 @@ function updateSaveButton(){
   const btn=document.getElementById('savePageBtn');if(!btn)return;
   const saved=isSavedTarget();
   btn.classList.toggle('saved',saved);
+  btn.setAttribute('aria-label',lang==='en'?(saved?'Saved':'Save page'):(saved?'Opgeslagen':'Pagina opslaan'));
+  btn.setAttribute('aria-pressed',String(saved));
   btn.innerHTML=`<span class="save-icon" aria-hidden="true">${saved?'★':'☆'}</span><span class="save-text">${lang==='en'?(saved?'Saved':'Save page'):(saved?'Opgeslagen':'Pagina opslaan')}</span>`;
 }
 function toggleSaveCurrent(){
