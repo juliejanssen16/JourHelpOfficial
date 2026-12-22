@@ -148,3 +148,14 @@
  .jh-type-library{width:fit-content;margin:0 0 .45rem}
  @media(max-width:700px){.jh-overwhelm-caution{font-size:.78rem}}
 }
+
+@media screen {
+ .topnav .jh-header-kofi {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 11px;background:var(--surface2);color:var(--p-strong);
+  border:1px solid var(--border2);border-radius:9px;white-space:nowrap;line-height:1.3;
+ }
+ .topnav .jh-header-kofi:hover {border-color:var(--p-strong);text-decoration:none}
+ .topnav .jh-header-kofi:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+ @media(max-width:700px){.topnav .jh-header-kofi{grid-column:1/-1;order:3;min-width:0;width:100%;white-space:normal}}
+}
